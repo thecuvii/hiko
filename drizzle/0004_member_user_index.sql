@@ -1,0 +1,1 @@
+CREATE INDEX `member_user_idx` ON `member` (`user_id`);

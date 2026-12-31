@@ -1,0 +1,16 @@
+{
+  "name": "@hiko/automation-contract",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./automation-contract": "./src/automation-contract.ts",
+    "./decode-automation-input": "./src/decode-automation-input.ts",
+    "./operation-input": "./src/operation-input.ts",
+    "./operation-output": "./src/operation-output.ts"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.52"
+  }
+}

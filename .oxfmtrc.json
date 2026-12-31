@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 110,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    ".wrangler",
+    ".tanstack",
+    "pnpm-lock.yaml",
+    "src/routeTree.gen.ts",
+    "src/components/charts/world-map.data.json",
+    "worker-configuration.d.ts",
+    "test-results",
+    "playwright-report",
+    ".dev.vars*",
+    "drizzle/meta",
+    ".nitro",
+    ".output",
+    "wrangler.json"
+  ]
+}

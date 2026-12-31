@@ -1,0 +1,25 @@
+// Where each click field lives in an Analytics Engine data point. double1 is the click weight, 1.
+export const analyticsColumns = {
+  organizationId: 'blob1',
+  domainId: 'blob2',
+  linkId: 'blob3',
+  visitor: 'blob4',
+  country: 'blob5',
+  device: 'blob6',
+  referrer: 'blob7',
+  browser: 'blob8',
+  os: 'blob9',
+  traffic: 'blob10',
+  outcome: 'blob11',
+  utmSource: 'blob12',
+  utmMedium: 'blob13',
+  utmCampaign: 'blob14',
+  utmTerm: 'blob15',
+  utmContent: 'blob16',
+  city: 'blob17',
+  timeZone: 'blob18',
+  // Whole degrees; the separate validity flag distinguishes missing locations from real zeros.
+  latitude: 'double2',
+  longitude: 'double3',
+  hasCoordinates: 'double4',
+} as const

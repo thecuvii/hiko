@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Dependencies, browser binaries and local D1 survive pause/resume in the snapshot.
+# No user authentication or background services are needed for local development.
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+if [[ -f .dev.vars && ( -f .env || -f .env.local ) ]]; then
+  printf 'Choose .env files or legacy .dev.vars, not both: Wrangler ignores .env when .dev.vars exists.\n' >&2
+  exit 1
+fi
+if [[ ! -d node_modules || ( ! -f .env && ! -f .env.local && ! -f .dev.vars ) ]]; then
+  printf 'Orb prerequisites are missing; run .agents/setup.\n' >&2
+  exit 1
+fi

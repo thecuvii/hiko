@@ -1,0 +1,1 @@
+DROP INDEX `utm_template_org_idx`;

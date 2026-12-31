@@ -1,0 +1,40 @@
+{
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": [
+    "node_modules",
+    ".nitro",
+    ".output",
+    ".wrangler",
+    "dist",
+    "apps/cli",
+    "apps/*/dist",
+    "e2e",
+    "playwright.config.ts",
+    "test-results",
+    "playwright-report"
+  ],
+  "compilerOptions": {
+    "target": "ES2022",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "lib": ["ES2022", "ESNext.TypedArrays", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "@cloudflare/vitest-plugin/types"],
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+
+    /* Linting */
+    "skipLibCheck": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+
+    /* Imports from src read as @/ */
+    "paths": { "@/*": ["./src/*"] }
+  }
+}

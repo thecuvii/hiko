@@ -1,0 +1,62 @@
+import type { LinkRecord } from '@/modules/links/link.schema'
+
+const day = 24 * 60 * 60 * 1000
+const base: LinkRecord = {
+  id: 'link-launch',
+  organizationId: 'org-example',
+  domainId: 'domain-example',
+  hostname: 'go.example.com',
+  basePath: '',
+  slug: 'launch',
+  destination: 'https://www.example.com/blog/spring-launch?utm_source=newsletter',
+  passwordProtected: false,
+  ios: null,
+  android: null,
+  geo: {},
+  preview: null,
+  workflow: null,
+  title: 'Spring launch post',
+  note: '',
+  archivedAt: null,
+  expiresAt: null,
+  destinationStatus: null,
+  destinationCheckedAt: null,
+  destinationFailure: null,
+  version: 3,
+  createdAt: Date.UTC(2026, 2, 14, 9, 30),
+  updatedAt: Date.UTC(2026, 2, 20, 16, 5),
+  createdBy: { type: 'user', id: 'user-ada', name: 'Ada Lovelace' },
+  tags: ['launch', 'newsletter'],
+  example: false,
+}
+
+// Clearly fake links for block previews.
+export const sampleLinks: LinkRecord[] = [
+  base,
+  {
+    ...base,
+    id: 'link-pricing',
+    slug: 'pricing',
+    destination: 'https://www.example.com/pricing',
+    title: '',
+    tags: [],
+    createdAt: base.createdAt - 12 * day,
+    createdBy: { type: 'api_key', id: 'key-deploy', name: 'Deploy script' },
+  },
+  {
+    ...base,
+    id: 'link-webinar',
+    slug: 'webinar',
+    destination: 'https://events.example.com/webinars/2026-spring',
+    title: 'Spring webinar',
+    tags: ['events', 'spring', 'paid', 'partners'],
+    expiresAt: Date.UTC(2026, 0, 1),
+    destinationStatus: null,
+    destinationCheckedAt: null,
+    destinationFailure: null,
+    passwordProtected: true,
+    ios: 'https://apps.apple.com/app/example',
+    geo: { DE: 'https://www.example.com/de/webinar', JP: 'https://www.example.com/ja/webinar' },
+    note: 'Shared with partners only.\nRotate the password after the event.',
+  },
+]

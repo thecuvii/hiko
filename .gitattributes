@@ -1,0 +1,3 @@
+worker-configuration.d.ts linguist-generated=true -whitespace
+src/routeTree.gen.ts linguist-generated=true
+src/components/charts/world-map.data.json linguist-generated=true

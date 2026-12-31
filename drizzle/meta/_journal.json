@@ -1,0 +1,181 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1790656382227,
+      "tag": "0000_nosy_sersi",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1790658712382,
+      "tag": "0001_owner_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1790659097607,
+      "tag": "0002_wealthy_spirit",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1790665238505,
+      "tag": "0003_kind_caretaker",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1790690049716,
+      "tag": "0004_member_user_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1790732223928,
+      "tag": "0005_domain_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1790734976494,
+      "tag": "0006_audit_actors",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1790735142253,
+      "tag": "0007_link_archive",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1790736608426,
+      "tag": "0008_drop_user_preference",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1790770000055,
+      "tag": "0009_lookup_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1790823707858,
+      "tag": "0010_small_maggott",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1790833312173,
+      "tag": "0011_colossal_maverick",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1790846798700,
+      "tag": "0012_perfect_phalanx",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1790862386174,
+      "tag": "0013_link_image_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1790862387174,
+      "tag": "0014_drop_utm_template_org_idx",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1790901906541,
+      "tag": "0015_domain_check_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1790905307075,
+      "tag": "0016_destination_health",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1791034455673,
+      "tag": "0017_link_alias_domain_fallback",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1791038559016,
+      "tag": "0018_attention_alerts",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1791164188121,
+      "tag": "0019_analytics_shares",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1791879040934,
+      "tag": "0020_default_organization",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1792108800000,
+      "tag": "0021_link_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1794554399181,
+      "tag": "0022_sync_changes",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1794554399640,
+      "tag": "0023_sync_triggers",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1795746534201,
+      "tag": "0024_decouple_predicates_and_sync_clock",
+      "breakpoints": true
+    }
+  ]
+}

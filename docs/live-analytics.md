@@ -1,0 +1,43 @@
+# Live analytics
+
+Open **Live** from the workspace sidebar or command palette. It opens a standalone dashboard in a new browser tab while keeping the workspace open. Organization membership or an API key with `analytics:read` is required; management-host and organization isolation remain unchanged.
+
+## History and recent activity
+
+The main range is **1 hour**, **24 hours**, **7 days**, **30 days** or **90 days**, defaulting to seven days. The first request loads activity that happened before the dashboard was opened. The selected range is remembered in this browser separately for each organization; an explicit range in the URL takes precedence. Refreshing or reopening queries server-side facts rather than accumulating clicks in the browser.
+
+The cumulative total, map, rankings, main trend and latest observed records use the selected range. A separate **Last 5 minutes** count and minute trend describe recent activity. Recent clicks are part of the selected period, not an additional total. With no recent clicks, the recent indicator shows zero while historical distribution and trend remain visible. Unavailable data displays a dash instead of zero.
+
+Map dots use a stable muted green fill. Their area represents cumulative clicks in the selected range. A bright lime outline and recent highlight identify locations with observations in the final five minutes of the snapshot. The recent marker uses an absolute time boundary independent of the length of the selected period. Old traffic remains visible when the outline is absent. These are static snapshot encodings, with no animation loop, simulated arrivals or historical replay. Tooltips show cumulative clicks, recent clicks, approximate coordinates and the latest observed timestamp. Cross-day timestamps include their date; all displayed times use UTC.
+
+The historical trend uses bounded buckets: one minute for an hour, fifteen minutes for a day, one hour for seven days, six hours for thirty days and one day for ninety days. Its range, axes and pointer/keyboard readout share the exact snapshot bounds. The separate recent trend always covers the final five minutes in calendar-minute buckets. SQL restricts both series to their exact bounds before aggregation, so first and final buckets can be partial. Quiet buckets remain zero; pausing never extends a chart to the current time.
+
+Both trends use one static SVG renderer inside the analytics module. Its monotone spline is adapted from [Liveline's drawing source](../src/modules/analytics/blocks/liveline-license.md), with the MIT attribution retained. The application owns the fixed time/value ranges, zero baseline, UTC boundaries and exact bucket readings. The same SVG serves every display mode, including reduced motion and forced colors; forced colors use system text color for the curves and baseline. No Liveline package, patch, canvas lifecycle or animation loop is required. The map and observed-record list retain their existing renderers.
+
+The world map retains its fitted Mercator projection, fine Natural Earth land grid and coarse privacy cells. Pointer, touch and arrow-key selection share those cells. Country focus highlights the map and narrows the displayed observed records locally, while global totals retain their stated scope. Country and link rankings remain available through **Rankings**. Domain and link filters scope the full dashboard. The map loads separately. Reduced motion removes selection transitions.
+
+Desktop windows at least 1100 pixels wide and 760 pixels tall use one viewport. Narrow or short windows return to document flow. **Full screen** uses the browser's native full-screen mode. Menus remain inside the full-screen frame.
+
+The overview, historical trend and recent-observation cards can be arranged on desktop. Drag a card by the grip on its top edge, or resize it from any of its four external corner arcs. Each corner appears only when that corner is hovered, keyboard-focused or active; hovering the card does not reveal the other corners. The move grip and all four corners support arrow keys; hold Shift for larger steps. Resize arrows move the selected corner in the indicated screen direction while its opposite corner stays fixed. Cards stay inside the dashboard canvas and have minimum dimensions. The trend and observed-record viewport fill the resized card; chart reading, record scrolling, Freeze and map selection retain their own interactions. **Reset layout** restores the default arrangement.
+
+Layout preferences are saved in this browser per organization, separately from traffic filters and time ranges. Narrow or short windows use the normal stacked layout and retain the saved desktop arrangement for later. This is a local display preference, without cross-device synchronization. The development preview uses its own storage scope.
+
+## Data and freshness
+
+`GET /api/organizations/:organizationId/analytics/live` accepts `minutes` (60, 1440, 10080, 43200 or 129600; default 10080), optional `domainId` and optional `linkId`. All metrics count successful human redirects. Standard Analytics uses a different traffic scope; its totals must not be mixed into this dashboard without matching the same predicates.
+
+Analytics Engine supplies eight bounded projections: cumulative totals, historical series, a separate recent series, countries, links, referrers, geographic points and latest records. Per-query caches retain successful sibling work for thirty seconds when another projection fails. Cache keys include the organization, filters, exact window and projection. Snapshot age begins at the oldest fetched projection. Responses include `bucketMinutes`, `recentSeries`, and map points with absolute `latestEventAt` and `clicksLast5Minutes`. Geographic results prioritize recent locations within a 500-location cap.
+
+Click totals use sampling weights; country and link counts are observed distinct values. The recent series queries its own five-minute range so long-range sampling does not determine its count or rate. Geographic recent counts still derive from the sampled historical geographic projection. Totals and geography can therefore differ under sampling, missing coordinates or ingestion timing. The latest twenty records are observations, not an exhaustive event log; their rendering keys are not upstream event IDs or replay cursors. Older records carry dates.
+
+Visible dashboards refresh every thirty seconds. Hidden tabs stop polling and refresh when visible again. **Pause** freezes automatic refresh; **Refresh** works while paused. Scope changes resume updates. The observed-record feed can be frozen independently, including when focused or scrolled, so a refresh does not replace records being read. **Resume follow** returns it to the latest snapshot.
+
+Snapshot time and latest observed click time stay separate. Provider ingestion can delay events; thirty-second refresh is not an event-delivery guarantee. A temporary failure retains the last successful snapshot and reports the error. Missing analytics configuration is unavailable, never zero traffic. The product's retained history is ninety days; this change adds no permanent archive, D1 click table, Durable Object or WebSocket stream.
+
+Coordinates remain rounded to whole degrees and are merged into 2.5-degree map cells. Missing or invalid coordinates are excluded. Valid zero latitude, longitude and `(0, 0)` remain valid. Events written before the coordinate-validity flag was introduced still count in totals, series, country rankings and recent records, but remain excluded from maps. No raw IP addresses, full user agents or destination URLs are returned.
+
+## Local visual preview
+
+Run `pnpm setup:local` once, then `pnpm dev`. Open `/ui/live` or the development-only canvas at `/ui#analytics-live-analytics-dashboard`. Both use explicitly labeled fictional observations, including older activity and recent clicks. Totals, both trends, rankings, points and records derive from the same observations and selected period. **History only** retains cumulative traffic with zero activity in the final five minutes. One-click, sampled, empty, loading, unavailable, failed-refresh, offline and stale states are available. Demo data never enters the production API.
+
+**Indicators** provides static Recent, Older, Volume, Country focus and Edges scenarios. Four keyboard-accessible controls tune core size, halo strength, halo radius and marker scale. They change appearance without altering timestamps or inventing arrivals. Historical points remain historical under tuning. **Reset** and **Exit lab** restore the default scenario and appearance. The production route imports no debug fixtures or controls.

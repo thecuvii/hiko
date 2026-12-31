@@ -1,0 +1,25 @@
+{
+  "name": "@hiko/cli",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "hiko": "./dist/index.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsrs -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@hiko/automation-contract": "workspace:*",
+    "@sinclair/typebox": "0.34.52",
+    "cac": "7.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}

@@ -1,0 +1,20 @@
+packages:
+  - apps/*
+  - packages/*
+
+overrides:
+  # Miniflare IPC must remain valid across overlapping requests and streamed responses.
+  nitro@3.0.260903-beta>env-runner: 0.3.3
+
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+  sharp: true
+  workerd: true
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  # 6.3.1 is a legacy-line backport published after provenance-signed 7.x releases.
+  - semver@6.3.1
+  # The npm name was transferred from an unrelated 2024 publisher; this release has oxc-project/tsrs provenance.
+  - tsrs@7.1.0-beta.tsrs2

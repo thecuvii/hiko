@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+export CI=true
+export WRANGLER_SEND_METRICS=false
+
+step() {
+  local label="$1" start=$SECONDS
+  shift
+  printf '\n==> %s\n' "$label"
+  "$@"
+  printf '==> %s finished in %ss\n' "$label" "$((SECONDS - start))"
+}
+
+# The orb supplies Node/npm. Keep a compatible Node; CI uses Node 26.
+if ! node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 26 ? 0 : 1)'; then
+  step 'Install Node 26' npm install --global node@26
+  hash -r
+fi
+
+pnpm_version="$(node -p 'JSON.parse(require("node:fs").readFileSync("package.json", "utf8")).packageManager.split("@")[1]')"
+if ! command -v pnpm >/dev/null || [[ "$(pnpm --version)" != "$pnpm_version" ]]; then
+  step 'Install pinned pnpm' npm install --global "pnpm@$pnpm_version"
+fi
+
+step 'Install locked dependencies' pnpm install --frozen-lockfile
+
+# Local Playwright runs select Chrome; CI selects its bundled Chromium.
+# Chrome installation also supplies Linux browser libraries. Skip apt on warm runs.
+if [[ ! -x /opt/google/chrome/chrome ]]; then
+  step 'Install Chrome and browser libraries' pnpm exec playwright install chrome
+fi
+step 'Cache Playwright Chromium' pnpm exec playwright install chromium
+step 'Initialize development secrets and local D1' pnpm setup:local
